@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - StudyHub{% endblock %}
+
+{% block content %}
+<div class="text-center mb-12">
+    <h1 class="text-4xl font-extrabold text-gray-900 sm:text-6xl">Share. Learn. Grow.</h1>
+    <p class="mt-4 text-xl text-gray-600">The community platform for all your study materials.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% if not materials %}
+        <div class="col-span-full text-center py-20">
+            <p class="text-gray-500 text-xl">No materials uploaded yet. Be the first!</p>
+        </div>
+    {% else %}
+        {% for material in materials %}
+        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition duration-300">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <span class="uppercase tracking-wide text-xs font-bold text-blue-600">
+                        {{ material.subject }}
+                    </span>
+                    {% if material.chapter %}
+                    <span class="text-xs text-gray-500">| {{ material.chapter }}</span>
+                    {% endif %}
+                </div>
+                <h3 class="block mt-1 text-lg leading-tight font-medium text-gray-900 hover:underline cursor-pointer">
+                    {{ material.original_filename }}
+                </h3>
+                <p class="mt-2 text-gray-500 text-sm line-clamp-2">
+                    {{ material.description }}
+                </p>
+                <div class="mt-4 flex items-center justify-between">
+                    <span class="text-xs text-gray-400">Uploaded by {{ material.uploader.username }}</span>
+                    <a href="{{ url_for('download', material_id=material.id) }}" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition">
+                        Download
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

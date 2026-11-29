@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload - StudyHub{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+    <div class="p-8">
+        <h2 class="text-2xl font-bold mb-6 text-center">Upload Material</h2>
+        <form id="uploadForm" action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Subject</label>
+                <select name="subject" id="subjectSelect" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">-- Select Subject --</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="physics">Physics</option>
+                    <option value="chemistry">Chemistry</option>
+                    <option value="biology">Biology</option>
+                    <option value="history">History</option>
+                    <option value="geography">Geography</option>
+                    <option value="economics">Economics</option>
+                    <option value="politics">Politics</option>
+                    <option value="malayalam">Malayalam</option>
+                    <option value="english">English</option>
+                    <option value="it">Information Technology</option>
+                    <option value="other_subject">Other (Add New Subject)</option>
+                </select>
+                <input type="text" name="new_subject" id="newSubjectInput" placeholder="Enter new subject name" class="hidden mt-2 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Chapter</label>
+                <select name="chapter" id="chapterSelect" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">-- Select Chapter --</option>
+                </select>
+                <input type="text" name="new_chapter" id="newChapterInput" placeholder="Enter new chapter name" class="hidden mt-2 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Description</label>
+                <textarea name="description" rows="3" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="Briefly describe the content..."></textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">File</label>
+                <input type="file" name="file" required class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            </div>
+            <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition font-medium">
+                Upload Now
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+const subjectChapters = {
+    'mathematics': ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations', 'Arithmetic Progressions', 'Coordinate Geometry', 'Triangles', 'Circles', 'Introduction to Trigonometry', 'Trigonometric Identities', 'Heights and Distances', 'Areas Related to Circles', 'Surface Areas and Volumes', 'Statistics', 'Probability'],
+    'physics': ['Light – Reflection and Refraction', 'The Human Eye and the Colourful World', 'Electricity', 'Magnetic Effects of Electric Current'],
+    'chemistry': ['Chemical Reactions and Equations', 'Acids, Bases and Salts', 'Metals and Non-metals', 'Carbon and Its Compounds'],
+    'biology': ['Life Processes', 'Control and Coordination', 'How Do Organisms Reproduce?', 'Heredity', 'Our Environment'],
+    'history': ['The Rise of Nationalism in Europe', 'Nationalism in India', 'The Making of a Global World', 'Print Culture and the Modern World'],
+    'geography': ['Resources and Development', 'Forest and Wildlife Resources', 'Water Resources', 'Agriculture', 'Minerals and Energy Resources', 'Manufacturing Industries'],
+    'economics': ['Development', 'Sectors of the Indian Economy', 'Money and Credit', 'Globalisation and the Indian Economy'],
+    'politics': ['Power Sharing', 'Federalism', 'Gender, Religion and Caste', 'Political Parties', 'Outcomes of Democracy'],
+    'malayalam': ['കഥകളതിമോഹനം', 'മാതൃഭാഷ നമ്മുടെ ഉള്ളിൽ ഒഴുകുന്ന ജീവനദി', 'മണ്ണും മനുഷ്യനും', 'ప్రయాణం', 'മുരിങ്ങാമരത്തോപ്പ്', 'വിഷുക്കണി', 'എന്റെ ഭാഷ', 'ബത്തേരിക്കടുത്ത് മലങ്കരയിൽ', 'വിജ്ഞാനഭാഷയും വൈജ്ഞാനിക സമൂഹവും', 'ചരിത്രം രചിച്ച நாടകം'],
+    'english': ['A Letter to God', 'Nelson Mandela – Long Walk to Freedom', 'Stories About Flying', 'From the Diary of Anne Frank', 'Glimpses of India', 'Mijbil the Otter', 'Madam Rides the Bus', 'The Sermon at Benares', 'The Proposal', 'Dust of Snow', 'Fire and Ice', 'A Tiger in the Zoo', 'How to Tell Wild Animals', 'The Ball Poem', 'Amanda!', 'The Trees', 'Fog', 'The Tale of Custard the Dragon', 'For Anne Gregory', 'A Triumph of Surgery', 'The Thief\'s Story', 'The Midnight Visitor', 'A Question of Trust', 'Footprints Without Feet', 'The Making of a Scientist', 'The Necklace', 'Bholi', 'The Book That Saved the Earth'],
+    'it': ['Communication Skills-II', 'Self-Management Skills-II', 'ICT Skills-II', 'Entrepreneurial Skills-II', 'Green Skills-II', 'Digital Documentation (Advanced)', 'Electronic Spreadsheet (Advanced)', 'Database Management System', 'Maintain Healthy, Safe and Secure Working Environment']
+};
+
+const subjectSelect = document.getElementById('subjectSelect');
+const newSubjectInput = document.getElementById('newSubjectInput');
+const chapterSelect = document.getElementById('chapterSelect');
+const newChapterInput = document.getElementById('newChapterInput');
+
+subjectSelect.addEventListener('change', function() {
+    const selectedSubject = this.value;
+    
+    // Reset and hide inputs
+    newSubjectInput.classList.add('hidden');
+    newChapterInput.classList.add('hidden');
+    
+    if (selectedSubject === 'other_subject') {
+        newSubjectInput.classList.remove('hidden');
+        chapterSelect.innerHTML = '<option value="">-- Select Chapter --</option>';
+        const option = document.createElement('option');
+        option.value = 'other_chapter';
+        option.textContent = 'Add New Chapter...';
+        chapterSelect.appendChild(option);
+    } else if (selectedSubject) {
+        chapterSelect.innerHTML = '<option value="">-- Select Chapter --</option>';
+        const option = document.createElement('option');
+        option.value = 'other_chapter';
+        option.textContent = 'Add New Chapter...';
+        chapterSelect.appendChild(option);
+        
+        if (subjectChapters[selectedSubject]) {
+            subjectChapters[selectedSubject].forEach(chapter => {
+                const option = document.createElement('option');
+                option.value = chapter;
+                option.textContent = chapter;
+                chapterSelect.appendChild(option);
+            });
+        }
+    } else {
+        chapterSelect.innerHTML = '<option value="">-- Select Chapter --</option>';
+    }
+});
+
+chapterSelect.addEventListener('change', function() {
+    if (this.value === 'other_chapter') {
+        newChapterInput.classList.remove('hidden');
+    } else {
+        newChapterInput.classList.add('hidden');
+    }
+});
+</script>
+{% endblock %}

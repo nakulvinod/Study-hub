@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard - StudyHub{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+    <!-- Sidebar: Stats & Quick Links -->
+    <div class="lg:col-span-1 space-y-6">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-bold mb-4">Welcome, {{ current_user.username }}!</h2>
+            <p class="text-gray-600 text-sm">You have uploaded {{ user_materials|length }} materials so far.</p>
+            <div class="mt-4">
+                <a href="{{ url_for('upload') }}" class="block text-center bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition">Upload More</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content: My Uploads -->
+    <div class="lg:col-span-3">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-xl font-bold">Your Uploaded Materials</h2>
+            </div>
+            {% if not user_materials %}
+            <div class="p-12 text-center">
+                <p class="text-gray-500">You haven't uploaded any materials yet.</p>
+                <a href="{{ url_for('upload') }}" class="text-blue-600 hover:underline">Start uploading!</a>
+            </div>
+            {% else %}
+            <ul class="divide-y divide-gray-200">
+                {% for material in user_materials %}
+                <li class="p-6 flex items-center justify-between">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <p class="text-sm font-medium text-blue-600 uppercase">{{ material.subject }}</p>
+                            {% if material.chapter %}
+                            <span class="text-xs text-gray-500">| {{ material.chapter }}</span>
+                            {% endif %}
+                        </div>
+                        <p class="text-lg font-semibold text-gray-900">{{ material.original_filename }}</p>
+                        <p class="text-sm text-gray-500">{{ material.description }}</p>
+                    </div>
+                    <a href="{{ url_for('download', material_id=material.id) }}" class="text-blue-600 hover:text-blue-900 font-medium">
+                        Download
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
